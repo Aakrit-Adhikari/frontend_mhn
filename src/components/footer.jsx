@@ -21,7 +21,16 @@ function TiktokIcon() {
 
 function InstagramIcon() {
   return (
-    <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+    <svg
+      width="18"
+      height="18"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      viewBox="0 0 24 24"
+    >
       <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
       <circle cx="12" cy="12" r="4" />
       <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none" />
@@ -40,7 +49,16 @@ function YoutubeIcon() {
 
 function PinIcon() {
   return (
-    <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+    <svg
+      width="14"
+      height="14"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      viewBox="0 0 24 24"
+    >
       <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
       <circle cx="12" cy="10" r="3" />
     </svg>
@@ -72,34 +90,39 @@ export default function Footer() {
   const [email, setEmail] = useState("");
 
   const linkClass =
-    "relative inline-block font-manrope text-[0.88rem] font-semibold text-white/80 transition hover:text-white after:absolute after:left-0 after:-bottom-0.5 after:h-px after:w-0 after:bg-[#f5a623] after:transition-all after:duration-300 hover:after:w-full";
+    "relative inline-block max-w-full break-words font-manrope text-[0.88rem] font-semibold text-white/80 transition hover:text-white after:absolute after:left-0 after:-bottom-0.5 after:h-px after:w-0 after:bg-[#f5a623] after:transition-all after:duration-300 hover:after:w-full";
+
+  const legalLinkClass =
+    "font-manrope text-[0.72rem] uppercase tracking-[0.06em] text-white/40 transition hover:text-[#f5a623] max-[580px]:text-[0.68rem]";
 
   return (
-    <footer className="bg-[#0d1423] text-white">
-      <div className="px-8 pt-14 text-center">
-        <h1 className="font-fraunces text-[clamp(2.4rem,6vw,5rem)] font-light leading-[1.1] tracking-[-0.01em] text-white/15">
+    <footer className="w-full max-w-full overflow-hidden bg-[#0d1423] text-white">
+      <div className="w-full px-4 pt-14 text-center sm:px-8">
+        <h1 className="mx-auto max-w-full break-words font-fraunces text-[clamp(2.1rem,6vw,5rem)] font-light leading-[1.1] tracking-[-0.01em] text-white/15">
           Above Everest. Beyond ordinary.
         </h1>
       </div>
 
-      <div className="mx-auto my-10 h-px max-w-[1200px] bg-[linear-gradient(90deg,transparent,#f5a623,transparent)] opacity-35" />
+      <div className="mx-auto my-10 h-px w-[calc(100%-2rem)] max-w-[1200px] bg-[linear-gradient(90deg,transparent,#f5a623,transparent)] opacity-35" />
 
-      <div className="mx-auto mb-14 flex max-w-[1100px] flex-wrap items-center justify-between gap-8 rounded-[1.25rem] border border-white/10 bg-white/5 px-8 py-10">
-        <div className="flex-[1_1_260px]">
+      <div className="mx-auto mb-14 flex w-[calc(100%-2rem)] max-w-[1100px] flex-wrap items-center justify-between gap-8 overflow-hidden rounded-[1.25rem] border border-white/10 bg-white/5 px-5 py-8 sm:px-8 sm:py-10">
+        <div className="min-w-0 flex-[1_1_260px]">
           <p className="mb-2 font-manrope text-[0.72rem] font-semibold lowercase tracking-[0.12em] text-[#f5a623]">
             Newsletter
           </p>
-          <h3 className="mb-1 font-manrope text-[1.55rem] font-normal leading-[1.3] text-white">
+
+          <h3 className="mb-1 break-words font-manrope text-[1.35rem] font-normal leading-[1.3] text-white sm:text-[1.55rem]">
             Flight news, route updates, seasonal pricing.
           </h3>
+
           <p className="font-manrope text-[0.82rem] text-white/40">
             No spam. Unsubscribe at any time.
           </p>
         </div>
 
-        <div className="flex flex-[1_1_360px] items-center gap-3 max-[580px]:flex-col">
+        <div className="flex min-w-0 flex-[1_1_360px] items-center gap-3 max-[580px]:flex-col">
           <input
-            className="h-[52px] w-full rounded-full border-[1.5px] border-white/15 bg-white/5 px-6 text-[0.9rem] text-white outline-none transition placeholder:text-white/30 hover:border-[#f5a623] focus:border-[#f5a623] focus:shadow-[0_0_0_3px_rgba(245,166,35,0.15)]"
+            className="h-[52px] w-full min-w-0 rounded-full border-[1.5px] border-white/15 bg-white/5 px-6 text-[0.9rem] text-white outline-none transition placeholder:text-white/30 hover:border-[#f5a623] focus:border-[#f5a623] focus:shadow-[0_0_0_3px_rgba(245,166,35,0.15)]"
             type="email"
             placeholder="your@email.com"
             value={email}
@@ -118,44 +141,72 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto grid max-w-[1100px] grid-cols-4 gap-10 px-8 pb-14 max-[900px]:grid-cols-2 max-[580px]:grid-cols-1">
-        <div>
-          <div className="mb-5 flex items-center gap-2.5">
+      <div className="mx-auto grid w-full max-w-[1100px] grid-cols-4 gap-10 px-4 pb-14 sm:px-8 max-[900px]:grid-cols-2 max-[580px]:grid-cols-1">
+        <div className="min-w-0">
+          <div className="mb-5 flex max-w-full items-center gap-2.5">
             <img
               src="/images/logo.png"
               alt="Mountain Helicopters Logo"
-              className="h-16 w-[200px] object-contain"
+              className="h-16 w-full max-w-[200px] object-contain object-left"
             />
           </div>
 
-          <p className="mb-5 font-manrope text-[0.82rem] leading-[1.65] text-white/70">
+          <p className="mb-5 break-words font-manrope text-[0.82rem] leading-[1.65] text-white/70">
             Nepal&apos;s most experienced helicopter operator. Tours, charter,
             and rescue since 2009.
           </p>
 
-          <div className="flex gap-3">
-            <a href="https://www.facebook.com/mtnhelicoptersnepal" target="_blank" rel="noopener noreferrer" className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white/10 text-white/70 transition hover:bg-[#f5a623] hover:text-white" aria-label="Facebook">
+          <div className="flex flex-wrap gap-3">
+            <a
+              href="https://www.facebook.com/mtnhelicoptersnepal"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white/10 text-white/70 transition hover:bg-[#f5a623] hover:text-white"
+              aria-label="Facebook"
+            >
               <FacebookIcon />
             </a>
-            <a href="#" target="_blank" rel="noopener noreferrer" className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white/10 text-white/70 transition hover:bg-[#f5a623] hover:text-white" aria-label="TikTok">
+
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white/10 text-white/70 transition hover:bg-[#f5a623] hover:text-white"
+              aria-label="TikTok"
+            >
               <TiktokIcon />
             </a>
-            <a href="https://www.instagram.com/mountainhelicoptersnepal" target="_blank" rel="noopener noreferrer" className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white/10 text-white/70 transition hover:bg-[#f5a623] hover:text-white" aria-label="Instagram">
+
+            <a
+              href="https://www.instagram.com/mountainhelicoptersnepal"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white/10 text-white/70 transition hover:bg-[#f5a623] hover:text-white"
+              aria-label="Instagram"
+            >
               <InstagramIcon />
             </a>
-            <a href="#" target="_blank" rel="noopener noreferrer" className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white/10 text-white/70 transition hover:bg-[#f5a623] hover:text-white" aria-label="YouTube">
+
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white/10 text-white/70 transition hover:bg-[#f5a623] hover:text-white"
+              aria-label="YouTube"
+            >
               <YoutubeIcon />
             </a>
           </div>
         </div>
 
-        <div>
+        <div className="min-w-0">
           <p className="mb-5 font-manrope text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-[#f5a623]">
             Tours
           </p>
-          <ul className="flex flex-col gap-2.5">
+
+          <ul className="flex min-w-0 flex-col gap-2.5">
             {TOURS.map((tour) => (
-              <li key={tour.label}>
+              <li key={tour.label} className="min-w-0">
                 <a href={tour.href} className={linkClass}>
                   {tour.label}
                 </a>
@@ -164,13 +215,14 @@ export default function Footer() {
           </ul>
         </div>
 
-        <div>
+        <div className="min-w-0">
           <p className="mb-5 font-manrope text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-[#f5a623]">
             Services
           </p>
-          <ul className="flex flex-col gap-2.5">
+
+          <ul className="flex min-w-0 flex-col gap-2.5">
             {SERVICES.map((service) => (
-              <li key={service.label}>
+              <li key={service.label} className="min-w-0">
                 <a href={service.href} className={linkClass}>
                   {service.label}
                 </a>
@@ -179,23 +231,31 @@ export default function Footer() {
           </ul>
         </div>
 
-        <div>
+        <div className="min-w-0">
           <p className="mb-5 font-manrope text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-[#f5a623]">
             Contact Us
           </p>
 
-          <div className="mb-6 flex flex-col gap-2">
-            <span className="font-manrope text-[0.88rem] text-white/70">+977-9712082949</span>
-            <span className="font-manrope text-[0.88rem] text-white/70">014111051/51</span>
-            <span className="font-manrope text-[0.88rem] text-white/70">014111031/32</span>
-            <span className="font-manrope text-[0.88rem] text-white/70">enquiry@moutainhelicoptersnepal.com</span>
+          <div className="mb-6 flex min-w-0 flex-col gap-2">
+            <span className="break-words font-manrope text-[0.88rem] text-white/70">
+              +977-9712082949
+            </span>
+            <span className="break-words font-manrope text-[0.88rem] text-white/70">
+              014111051/51
+            </span>
+            <span className="break-words font-manrope text-[0.88rem] text-white/70">
+              014111031/32
+            </span>
+            <span className="break-all font-manrope text-[0.88rem] text-white/70">
+              enquiry@moutainhelicoptersnepal.com
+            </span>
           </div>
 
           <p className="mb-3 font-manrope text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-[#f5a623]">
             Visit Us
           </p>
 
-          <div className="font-manrope text-[0.88rem] leading-[1.75] text-white/70">
+          <div className="break-words font-manrope text-[0.88rem] leading-[1.75] text-white/70">
             Old Sinamangal · Pepsicola
             <br />
             Kathmandu, Bagmati
@@ -203,36 +263,41 @@ export default function Footer() {
             P.O. Box 20320, Nepal
           </div>
 
-          <a href="https://maps.app.goo.gl/tUSRcRCpKZbjaM1B9" target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 font-manrope text-[0.85rem] text-[#4db8cc] transition hover:text-[#f5a623]">
+          <a
+            href="https://maps.app.goo.gl/tUSRcRCpKZbjaM1B9"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 inline-flex max-w-full items-center gap-1 break-words font-manrope text-[0.85rem] text-[#4db8cc] transition hover:text-[#f5a623]"
+          >
             <PinIcon /> Get Direction ›
           </a>
         </div>
       </div>
 
-      <div className="mx-auto h-px max-w-[1100px] bg-white/10" />
+      <div className="mx-auto h-px w-[calc(100%-2rem)] max-w-[1100px] bg-white/10" />
 
-      <div className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-between gap-4 px-8 py-6 max-[580px]:flex-col max-[580px]:items-start">
-        <span className="font-manrope text-[0.75rem] tracking-[0.04em] text-white/40">
+      <div className="mx-auto flex w-full max-w-[1100px] flex-wrap items-center justify-between gap-4 px-4 py-6 sm:px-8 max-[580px]:flex-col max-[580px]:items-start">
+        <span className="max-w-full break-words font-manrope text-[0.72rem] tracking-[0.04em] text-white/40 sm:text-[0.75rem]">
           © 2026 MOUNTAIN HELICOPTERS PVT. LTD. ALL RIGHTS RESERVED.
         </span>
 
-        <nav className="flex gap-7">
-          <a href="/legal/privacy" className="font-manrope text-[0.75rem] uppercase tracking-[0.06em] text-white/40 transition hover:text-[#f5a623]">
+        <nav className="flex max-w-full flex-wrap items-center justify-start gap-x-5 gap-y-3 max-[580px]:gap-x-4">
+          <a href="/legal/privacy" className={legalLinkClass}>
             Privacy
           </a>
-          <a href="/legal/terms" className="font-manrope text-[0.75rem] uppercase tracking-[0.06em] text-white/40 transition hover:text-[#f5a623]">
+          <a href="/legal/terms" className={legalLinkClass}>
             Terms
           </a>
-          <a href="/legal/cancellation" className="font-manrope text-[0.75rem] uppercase tracking-[0.06em] text-white/40 transition hover:text-[#f5a623]">
+          <a href="/legal/cancellation" className={legalLinkClass}>
             Cancellation
           </a>
-          <a href="/legal/refund" className="font-manrope text-[0.75rem] uppercase tracking-[0.06em] text-white/40 transition hover:text-[#f5a623]">
+          <a href="/legal/refund" className={legalLinkClass}>
             Refund
           </a>
-          <a href="/legal/booking" className="font-manrope text-[0.75rem] uppercase tracking-[0.06em] text-white/40 transition hover:text-[#f5a623]">
+          <a href="/legal/booking" className={legalLinkClass}>
             Booking Conditions
           </a>
-          <a href="/legal/cookie" className="font-manrope text-[0.75rem] uppercase tracking-[0.06em] text-white/40 transition hover:text-[#f5a623]">
+          <a href="/legal/cookie" className={legalLinkClass}>
             Cookie Policy
           </a>
         </nav>
